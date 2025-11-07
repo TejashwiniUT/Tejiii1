@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Registration App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-check-circle"></i> Registration Successful</h1>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fas fa-home"></i> Home</a>
+                <button id="modeToggle" class="mode-toggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Success Content -->
+        <main class="success-container">
+            <div class="success-card">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>✅ Successfully Registered!</h2>
+                <p class="success-message">Your registration has been completed successfully.</p>
+
+                <div id="userDetails" class="user-details">
+                    <!-- User details will be populated here -->
+                </div>
+
+                <div class="success-actions">
+                    <a href="register.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register Another User
+                    </a>
+                    <a href="manage.html" class="btn btn-secondary">
+                        <i class="fas fa-users-cog"></i> Manage Users
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Get user data from sessionStorage
+            const userData = sessionStorage.getItem('registeredUser');
+            
+            if (userData) {
+                const user = JSON.parse(userData);
+                displayUserDetails(user);
+                // Clear sessionStorage after displaying
+                sessionStorage.removeItem('registeredUser');
+            } else {
+                // If no data in sessionStorage, try to get from URL params or show message
+                $('#userDetails').html('<p class="info-message">User information not available.</p>');
+            }
+        });
+
+        function displayUserDetails(user) {
+            const profileImg = user.profileImage ? `uploads/images/${user.profileImage}` : 'https://via.placeholder.com/150';
+            
+            let detailsHTML = `
+                <div class="user-profile-section">
+                    <div class="profile-image-container">
+                        <img src="${profileImg}" alt="Profile" class="profile-image-large">
+                    </div>
+                    <h3>${user.firstName || ''} ${user.lastName || ''}</h3>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-section">
+                        <h4><i class="fas fa-user"></i> Personal Information</h4>
+                        <div class="detail-item">
+                            <span class="detail-label">Full Name:</span>
+                            <span class="detail-value">${user.firstName || ''} ${user.middleName || ''} ${user.lastName || ''}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Gender:</span>
+                            <span class="detail-value">${user.gender || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Date of Birth:</span>
+                            <span class="detail-value">${user.dob || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Age:</span>
+                            <span class="detail-value">${user.age || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Nationality:</span>
+                            <span class="detail-value">${user.nationality || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-envelope"></i> Contact Information</h4>
+                        <div class="detail-item">
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value">${user.email || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Phone:</span>
+                            <span class="detail-value">${user.phone || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Alternate Phone:</span>
+                            <span class="detail-value">${user.alternatePhone || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-map-marker-alt"></i> Address</h4>
+                        <div class="detail-item">
+                            <span class="detail-label">Address:</span>
+                            <span class="detail-value">${user.address || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">City:</span>
+                            <span class="detail-value">${user.city || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">State:</span>
+                            <span class="detail-value">${user.state || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">ZIP Code:</span>
+                            <span class="detail-value">${user.zipCode || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Country:</span>
+                            <span class="detail-value">${user.country || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-graduation-cap"></i> Education</h4>
+                        <div class="detail-item">
+                            <span class="detail-label">Highest Education:</span>
+                            <span class="detail-value">${user.highestEducation || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Institution:</span>
+                            <span class="detail-value">${user.institution || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Graduation Year:</span>
+                            <span class="detail-value">${user.graduationYear || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Field of Study:</span>
+                            <span class="detail-value">${user.fieldOfStudy || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">GPA:</span>
+                            <span class="detail-value">${user.gpa || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-briefcase"></i> Professional</h4>
+                        <div class="detail-item">
+                            <span class="detail-label">Occupation:</span>
+                            <span class="detail-value">${user.occupation || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Experience:</span>
+                            <span class="detail-value">${user.experience || '0'} years</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Skills:</span>
+                            <span class="detail-value">${user.skills || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Languages:</span>
+                            <span class="detail-value">${user.languages || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4><i class="fas fa-heart"></i> Interests & Hobbies</h4>
+                        <div class="detail-item">
+                            <span class="detail-label">Hobbies:</span>
+                            <span class="detail-value">${user.hobbies || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Interests:</span>
+                            <span class="detail-value">${user.interests || 'N/A'}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            $('#userDetails').html(detailsHTML);
+        }
+    </script>
+</body>
+</html>
+
+
+
+

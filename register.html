@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User - Registration App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-user-plus"></i> User Registration</h1>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fas fa-home"></i> Home</a>
+                <button id="modeToggle" class="mode-toggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Registration Form -->
+        <main class="form-container">
+            <form id="registrationForm" enctype="multipart/form-data">
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Personal Information</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName"><i class="fas fa-signature"></i> First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName"><i class="fas fa-signature"></i> Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="middleName"><i class="fas fa-signature"></i> Middle Name</label>
+                            <input type="text" id="middleName" name="middleName">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender"><i class="fas fa-venus-mars"></i> Gender <span class="required">*</span></label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob"><i class="fas fa-calendar"></i> Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age"><i class="fas fa-birthday-cake"></i> Age</label>
+                            <input type="number" id="age" name="age" min="1" max="120">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="alternatePhone"><i class="fas fa-phone-alt"></i> Alternate Phone</label>
+                            <input type="tel" id="alternatePhone" name="alternatePhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="nationality"><i class="fas fa-globe"></i> Nationality <span class="required">*</span></label>
+                            <input type="text" id="nationality" name="nationality" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-map-marker-alt"></i> Address <span class="required">*</span></label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city"><i class="fas fa-city"></i> City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state"><i class="fas fa-map"></i> State <span class="required">*</span></label>
+                            <input type="text" id="state" name="state" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zipCode"><i class="fas fa-mail-bulk"></i> ZIP/Postal Code <span class="required">*</span></label>
+                            <input type="text" id="zipCode" name="zipCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country"><i class="fas fa-flag"></i> Country <span class="required">*</span></label>
+                            <input type="text" id="country" name="country" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-graduation-cap"></i> Educational Information</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="highestEducation"><i class="fas fa-certificate"></i> Highest Education <span class="required">*</span></label>
+                            <select id="highestEducation" name="highestEducation" required>
+                                <option value="">Select Education</option>
+                                <option value="High School">High School</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="Bachelor's">Bachelor's Degree</option>
+                                <option value="Master's">Master's Degree</option>
+                                <option value="PhD">PhD</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="institution"><i class="fas fa-university"></i> Institution Name</label>
+                            <input type="text" id="institution" name="institution">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="graduationYear"><i class="fas fa-calendar-check"></i> Graduation Year</label>
+                            <input type="number" id="graduationYear" name="graduationYear" min="1950" max="2024">
+                        </div>
+                        <div class="form-group">
+                            <label for="fieldOfStudy"><i class="fas fa-book"></i> Field of Study</label>
+                            <input type="text" id="fieldOfStudy" name="fieldOfStudy">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gpa"><i class="fas fa-star"></i> GPA/CGPA</label>
+                            <input type="number" id="gpa" name="gpa" step="0.01" min="0" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="certifications"><i class="fas fa-award"></i> Certifications</label>
+                            <input type="text" id="certifications" name="certifications" placeholder="e.g., AWS, Google Cloud">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-briefcase"></i> Professional & Skills</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="occupation"><i class="fas fa-briefcase"></i> Occupation</label>
+                            <input type="text" id="occupation" name="occupation">
+                        </div>
+                        <div class="form-group">
+                            <label for="experience"><i class="fas fa-clock"></i> Years of Experience</label>
+                            <input type="number" id="experience" name="experience" min="0" max="50">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills"><i class="fas fa-tools"></i> Skills</label>
+                        <textarea id="skills" name="skills" rows="3" placeholder="e.g., JavaScript, Python, PHP, HTML, CSS"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hobbies"><i class="fas fa-heart"></i> Hobbies</label>
+                        <textarea id="hobbies" name="hobbies" rows="3" placeholder="e.g., Reading, Swimming, Photography"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interests"><i class="fas fa-lightbulb"></i> Interests</label>
+                        <textarea id="interests" name="interests" rows="3" placeholder="e.g., Technology, Travel, Music"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="languages"><i class="fas fa-language"></i> Languages Spoken</label>
+                        <input type="text" id="languages" name="languages" placeholder="e.g., English, Spanish, French">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-lock"></i> Account Security</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password"><i class="fas fa-key"></i> Password <span class="required">*</span></label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword"><i class="fas fa-key"></i> Confirm Password <span class="required">*</span></label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        </div>
+                    </div>
+                    <div id="passwordError" class="error-message" style="display: none;">Passwords do not match!</div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-file-upload"></i> File Uploads</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileImage"><i class="fas fa-image"></i> Profile Image (JPG/PNG) <span class="required">*</span></label>
+                            <input type="file" id="profileImage" name="profileImage" accept="image/jpeg,image/png,image/jpg" required>
+                            <small>Max size: 5MB</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="supportingFile"><i class="fas fa-file-pdf"></i> Supporting Document (PDF/DOC)</label>
+                            <input type="file" id="supportingFile" name="supportingFile" accept=".pdf,.doc,.docx">
+                            <small>Max size: 10MB</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Submit Registration
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Password match validation
+            $('#confirmPassword').on('keyup', function() {
+                const password = $('#password').val();
+                const confirmPassword = $(this).val();
+                
+                if (confirmPassword && password !== confirmPassword) {
+                    $('#passwordError').show();
+                    $(this).css('border-color', '#dc3545');
+                } else {
+                    $('#passwordError').hide();
+                    $(this).css('border-color', '');
+                }
+            });
+
+            // Form submission
+            $('#registrationForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                // Clear previous error styles
+                $(this).find('input, select, textarea').css('border-color', '');
+
+                // Client-side file size/type validation to avoid PHP dropping the request
+                const imgInput = document.getElementById('profileImage');
+                const docInput = document.getElementById('supportingFile');
+                const maxImgSize = 5 * 1024 * 1024; // 5MB
+                const maxDocSize = 10 * 1024 * 1024; // 10MB
+                const allowedImgTypes = ['image/jpeg','image/jpg','image/png'];
+                const allowedDocTypes = ['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+
+                if (imgInput && imgInput.files && imgInput.files.length > 0) {
+                    const f = imgInput.files[0];
+                    if (allowedImgTypes.indexOf(f.type) === -1) {
+                        alert('Invalid profile image type. Please select JPG or PNG.');
+                        $('#profileImage').css('border-color', '#dc3545').focus();
+                        return false;
+                    }
+                    if (f.size > maxImgSize) {
+                        alert('Profile image too large. Max 5MB allowed.');
+                        $('#profileImage').css('border-color', '#dc3545').focus();
+                        return false;
+                    }
+                }
+
+                if (docInput && docInput.files && docInput.files.length > 0) {
+                    const f = docInput.files[0];
+                    if (allowedDocTypes.indexOf(f.type) === -1) {
+                        alert('Invalid document type. Please select PDF or DOC/DOCX.');
+                        $('#supportingFile').css('border-color', '#dc3545').focus();
+                        return false;
+                    }
+                    if (f.size > maxDocSize) {
+                        alert('Supporting document too large. Max 10MB allowed.');
+                        $('#supportingFile').css('border-color', '#dc3545').focus();
+                        return false;
+                    }
+                }
+                
+                // Validate password match
+                const password = $('#password').val().trim();
+                const confirmPassword = $('#confirmPassword').val().trim();
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    $('#confirmPassword').css('border-color', '#dc3545');
+                    return false;
+                }
+
+                // Validate all required fields with trimmed values
+                let isValid = true;
+                let missingFields = [];
+                
+                $(this).find('[required]').each(function() {
+                    const $field = $(this);
+                    let isEmpty = false;
+                    
+                    if ($field.is('input[type="file"]')) {
+                        // For file inputs, check if file is selected
+                        isEmpty = $field[0].files.length === 0;
+                    } else if ($field.is('select')) {
+                        // For select dropdowns, check if value is selected
+                        const val = $field.val();
+                        isEmpty = !val || val === '' || val === null;
+                    } else {
+                        // For text inputs, trim and check if empty
+                        const val = $field.val();
+                        isEmpty = !val || val.trim() === '';
+                    }
+                    
+                    // Get field label for error message
+                    let fieldLabel = $field.closest('.form-group').find('label').text().replace(/\*/g, '').trim();
+                    // Remove icon text if present
+                    fieldLabel = fieldLabel.replace(/^[^\w]*/, '').trim();
+                    // If still empty, use the field name
+                    if (!fieldLabel) {
+                        fieldLabel = $field.attr('name') || 'Field';
+                        // Convert camelCase to Title Case
+                        fieldLabel = fieldLabel.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase()).trim();
+                    }
+                    
+                    if (isEmpty) {
+                        isValid = false;
+                        $field.css('border-color', '#dc3545');
+                        if (missingFields.indexOf(fieldLabel) === -1) {
+                            missingFields.push(fieldLabel);
+                        }
+                    } else {
+                        $field.css('border-color', '');
+                    }
+                });
+
+                if (!isValid) {
+                    alert('Please fill in all required fields!\n\nMissing fields:\n• ' + missingFields.join('\n• '));
+                    // Scroll to first missing field
+                    const firstMissing = $(this).find('[required]').filter(function() {
+                        const $field = $(this);
+                        let isEmpty = false;
+                        
+                        if ($field.is('input[type="file"]')) {
+                            isEmpty = $field[0].files.length === 0;
+                        } else if ($field.is('select')) {
+                            const val = $field.val();
+                            isEmpty = !val || val === '';
+                        } else {
+                            const val = $field.val();
+                            isEmpty = !val || val.trim() === '';
+                        }
+                        
+                        return isEmpty;
+                    }).first();
+                    
+                    if (firstMissing.length) {
+                        $('html, body').animate({
+                            scrollTop: firstMissing.offset().top - 100
+                        }, 500);
+                        // Focus on the field
+                        firstMissing.focus();
+                    }
+                    return false;
+                }
+
+                // Submit form via AJAX
+                const formData = new FormData(this);
+                
+                $.ajax({
+                    url: 'save.php',
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        try {
+                            const result = typeof response === 'string' ? JSON.parse(response) : response;
+                            if (result.success) {
+                                // Store user data in sessionStorage for success page
+                                if (result.user) {
+                                    sessionStorage.setItem('registeredUser', JSON.stringify(result.user));
+                                }
+                                window.location.href = 'success.html';
+                            } else {
+                                // Show error message and highlight the problematic field
+                                const errorMsg = result.message || 'Registration failed';
+                                alert('Error: ' + errorMsg);
+                                
+                                // Try to find and highlight the field mentioned in the error
+                                const fieldName = errorMsg.toLowerCase().split(' ')[0];
+                                const fieldInput = $('[name="' + fieldName + '"]');
+                                if (fieldInput.length) {
+                                    fieldInput.css('border-color', '#dc3545');
+                                    $('html, body').animate({
+                                        scrollTop: fieldInput.offset().top - 100
+                                    }, 500);
+                                    fieldInput.focus();
+                                }
+                            }
+                        } catch (e) {
+                            console.error('Parse error:', e, 'Response:', response);
+                            alert('Error parsing server response. Please check all fields and try again.');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('AJAX Error:', status, error);
+                        console.error('Response:', xhr.responseText);
+                        alert('An error occurred. Please check your connection and try again.\n\nError: ' + error);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

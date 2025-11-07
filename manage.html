@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users - Registration App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-users-cog"></i> Manage Users</h1>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fas fa-home"></i> Home</a>
+                <a href="register.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Add New</a>
+                <button id="modeToggle" class="mode-toggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- User Count and Search -->
+        <div class="manage-header">
+            <div class="user-count-display">
+                <i class="fas fa-users"></i>
+                <span>Total Users: <strong id="liveUserCount">0</strong></span>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by name or email...">
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <main class="manage-content">
+            <div class="table-container">
+                <table id="usersTable" class="users-table">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Profile</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Country</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="8" class="loading">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit User</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <input type="hidden" id="editUserId" name="userId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name <span class="required">*</span></label>
+                            <input type="text" id="editFirstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name <span class="required">*</span></label>
+                            <input type="text" id="editLastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" id="editEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone <span class="required">*</span></label>
+                            <input type="tel" id="editPhone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="editAddress" name="address" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="editCity" name="city">
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" id="editCountry" name="country">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let allUsers = [];
+
+        $(document).ready(function() {
+            loadUsers();
+
+            // Search functionality
+            $('#searchInput').on('keyup', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                filterUsers(searchTerm);
+            });
+
+            // Modal close
+            $('.close-modal').on('click', function() {
+                $('#editModal').hide();
+            });
+
+            // Edit form submission
+            $('#editForm').on('submit', function(e) {
+                e.preventDefault();
+                updateUser();
+            });
+
+            // Click outside modal to close
+            $(window).on('click', function(e) {
+                if ($(e.target).is('#editModal')) {
+                    $('#editModal').hide();
+                }
+            });
+        });
+
+        function loadUsers() {
+            $.ajax({
+                url: 'fetch.php',
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    allUsers = data || [];
+                    displayUsers(allUsers);
+                    $('#liveUserCount').text(allUsers.length);
+                },
+                error: function() {
+                    $('#usersTableBody').html('<tr><td colspan="8" class="error">Error loading users.</td></tr>');
+                }
+            });
+        }
+
+        function displayUsers(users) {
+            const tbody = $('#usersTableBody');
+            tbody.empty();
+
+            if (users.length === 0) {
+                tbody.html('<tr><td colspan="8" class="no-data">No users found.</td></tr>');
+                return;
+            }
+
+            users.forEach((user, displayIndex) => {
+                // Find the actual index in allUsers array
+                const actualIndex = allUsers.findIndex(u => u.id === user.id);
+                // Use actualIndex if found, otherwise use displayIndex (shouldn't happen but safety check)
+                const userIndex = actualIndex >= 0 ? actualIndex : displayIndex;
+                const profileImg = user.profileImage ? `uploads/images/${user.profileImage}` : 'https://via.placeholder.com/50';
+                const row = `
+                    <tr>
+                        <td>${displayIndex + 1}</td>
+                        <td><img src="${profileImg}" alt="Profile" class="profile-thumb"></td>
+                        <td>${user.firstName || ''} ${user.lastName || ''}</td>
+                        <td>${user.email || ''}</td>
+                        <td>${user.phone || ''}</td>
+                        <td>${user.city || ''}</td>
+                        <td>${user.country || ''}</td>
+                        <td class="actions">
+                            <button class="btn btn-sm btn-edit" onclick="editUser(${userIndex})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-sm btn-delete" onclick="deleteUser(${userIndex})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.append(row);
+            });
+        }
+
+        function filterUsers(searchTerm) {
+            if (!searchTerm) {
+                displayUsers(allUsers);
+                return;
+            }
+
+            const filtered = allUsers.filter(user => {
+                const name = `${user.firstName || ''} ${user.lastName || ''}`.toLowerCase();
+                const email = (user.email || '').toLowerCase();
+                return name.includes(searchTerm) || email.includes(searchTerm);
+            });
+
+            displayUsers(filtered);
+            $('#liveUserCount').text(filtered.length);
+        }
+
+        function editUser(index) {
+            const user = allUsers[index];
+            $('#editUserId').val(index);
+            $('#editFirstName').val(user.firstName || '');
+            $('#editLastName').val(user.lastName || '');
+            $('#editEmail').val(user.email || '');
+            $('#editPhone').val(user.phone || '');
+            $('#editAddress').val(user.address || '');
+            $('#editCity').val(user.city || '');
+            $('#editCountry').val(user.country || '');
+            $('#editModal').show();
+        }
+
+        function updateUser() {
+            const index = $('#editUserId').val();
+            const user = allUsers[index];
+            
+            // Update user object
+            user.firstName = $('#editFirstName').val();
+            user.lastName = $('#editLastName').val();
+            user.email = $('#editEmail').val();
+            user.phone = $('#editPhone').val();
+            user.address = $('#editAddress').val();
+            user.city = $('#editCity').val();
+            user.country = $('#editCountry').val();
+
+            $.ajax({
+                url: 'update.php',
+                method: 'POST',
+                data: {
+                    userId: index,
+                    userData: JSON.stringify(user)
+                },
+                success: function(response) {
+                    try {
+                        const result = JSON.parse(response);
+                        if (result.success) {
+                            loadUsers();
+                            $('#editModal').hide();
+                            alert('User updated successfully!');
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (e) {
+                        alert('User updated successfully!');
+                        loadUsers();
+                        $('#editModal').hide();
+                    }
+                },
+                error: function() {
+                    alert('An error occurred. Please try again.');
+                }
+            });
+        }
+
+        function deleteUser(index) {
+            if (!confirm('Are you sure you want to delete this user?')) {
+                return;
+            }
+
+            $.ajax({
+                url: 'delete.php',
+                method: 'POST',
+                data: {
+                    userId: index
+                },
+                success: function(response) {
+                    try {
+                        const result = JSON.parse(response);
+                        if (result.success) {
+                            loadUsers();
+                            alert('User deleted successfully!');
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    } catch (e) {
+                        alert('User deleted successfully!');
+                        loadUsers();
+                    }
+                },
+                error: function() {
+                    alert('An error occurred. Please try again.');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

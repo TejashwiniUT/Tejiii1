@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Registration App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-user-plus"></i> Welcome to Registration Form</h1>
+            <button id="modeToggle" class="mode-toggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard">
+            <!-- Main Action Cards -->
+            <div class="main-cards">
+                <div class="card action-card" onclick="window.location.href='register.html'">
+                    <div class="card-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h2>Register</h2>
+                    <p>Register a new user</p>
+                    <div class="card-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <div class="card action-card" onclick="window.location.href='manage.html'">
+                    <div class="card-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h2>Manage</h2>
+                    <p>Manage existing users</p>
+                    <div class="card-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Counter -->
+            <div class="sidebar">
+                <div class="card counter-card">
+                    <div class="counter-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Total Users</h3>
+                    <div class="counter-value" id="userCount">0</div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <h2 class="section-title">Available Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="window.location.href='register.html'" title="Click to Register New User">
+                        <i class="fas fa-user-plus"></i>
+                        <h4>Register User</h4>
+                        <p>Add new users to the system</p>
+                    </div>
+                    <div class="feature-card" onclick="window.location.href='manage.html'" title="Click to Manage Users">
+                        <i class="fas fa-edit"></i>
+                        <h4>Edit Users</h4>
+                        <p>Update user information</p>
+                    </div>
+                    <div class="feature-card" onclick="window.location.href='manage.html'" title="Click to Manage Users">
+                        <i class="fas fa-trash"></i>
+                        <h4>Delete Users</h4>
+                        <p>Remove users from system</p>
+                    </div>
+                    <div class="feature-card" onclick="window.location.href='register.html'" title="Click to Register (Upload Files)">
+                        <i class="fas fa-file-upload"></i>
+                        <h4>Upload File</h4>
+                        <p>Upload images and documents</p>
+                    </div>
+                    <div class="feature-card" onclick="window.location.href='manage.html'" title="Click to Search Users">
+                        <i class="fas fa-search"></i>
+                        <h4>Search & Filter</h4>
+                        <p>Find users quickly</p>
+                    </div>
+                    <div class="feature-card" onclick="showStatistics()" title="Click to View Statistics">
+                        <i class="fas fa-chart-bar"></i>
+                        <h4>View Statistics</h4>
+                        <p>Track user registrations</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Load user count on page load
+        $(document).ready(function() {
+            loadUserCount();
+        });
+
+        function loadUserCount() {
+            $.ajax({
+                url: 'fetch.php',
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    const count = data && data.length ? data.length : 0;
+                    $('#userCount').text(count);
+                },
+                error: function() {
+                    $('#userCount').text('0');
+                }
+            });
+        }
+
+        function showStatistics() {
+            $.ajax({
+                url: 'fetch.php',
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    const users = data || [];
+                    const totalUsers = users.length;
+                    
+                    // Calculate statistics
+                    let maleCount = 0, femaleCount = 0, otherCount = 0;
+                    let countries = {};
+                    let cities = {};
+                    let educationLevels = {};
+                    
+                    users.forEach(user => {
+                        // Gender stats
+                        if (user.gender === 'Male') maleCount++;
+                        else if (user.gender === 'Female') femaleCount++;
+                        else otherCount++;
+                        
+                        // Country stats
+                        if (user.country) {
+                            countries[user.country] = (countries[user.country] || 0) + 1;
+                        }
+                        
+                        // City stats
+                        if (user.city) {
+                            cities[user.city] = (cities[user.city] || 0) + 1;
+                        }
+                        
+                        // Education stats
+                        if (user.highestEducation) {
+                            educationLevels[user.highestEducation] = (educationLevels[user.highestEducation] || 0) + 1;
+                        }
+                    });
+                    
+                    // Create statistics HTML
+                    let statsHTML = `
+                        <div class="stats-content">
+                            <div class="stat-item">
+                                <h3>Total Users</h3>
+                                <p class="stat-number">${totalUsers}</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>Gender Distribution</h3>
+                                <p>Male: ${maleCount}</p>
+                                <p>Female: ${femaleCount}</p>
+                                <p>Other: ${otherCount}</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>Top Countries</h3>
+                                ${Object.entries(countries).sort((a,b) => b[1]-a[1]).slice(0,5).map(([country, count]) => `<p>${country}: ${count}</p>`).join('') || '<p>No data</p>'}
+                            </div>
+                            <div class="stat-item">
+                                <h3>Top Cities</h3>
+                                ${Object.entries(cities).sort((a,b) => b[1]-a[1]).slice(0,5).map(([city, count]) => `<p>${city}: ${count}</p>`).join('') || '<p>No data</p>'}
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Show modal or alert
+                    if ($('#statsModal').length) {
+                        $('#statsModal .modal-body').html(statsHTML);
+                        $('#statsModal').show();
+                    } else {
+                        // Create modal if it doesn't exist
+                        const modal = $(`
+                            <div id="statsModal" class="modal" style="display: block;">
+                                <div class="modal-content" style="max-width: 700px;">
+                                    <div class="modal-header">
+                                        <h2><i class="fas fa-chart-bar"></i> Statistics</h2>
+                                        <span class="close-modal" onclick="$('#statsModal').hide()">&times;</span>
+                                    </div>
+                                    <div class="modal-body">
+                                        ${statsHTML}
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                        $('body').append(modal);
+                        
+                        // Close modal when clicking outside
+                        $(window).on('click', function(e) {
+                            if ($(e.target).is('#statsModal')) {
+                                $('#statsModal').hide();
+                            }
+                        });
+                    }
+                },
+                error: function() {
+                    alert('Error loading statistics. Please try again.');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
